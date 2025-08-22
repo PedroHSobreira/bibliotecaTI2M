@@ -1,0 +1,48 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Biblioteca
+{
+    class ControlAutor
+    {
+        //Variaveis que se conectam
+        private Autor autor;
+
+        public ControlAutor()
+        {
+            autor = new Autor();
+        }//fim do control
+
+        public ControlAutor(int codigo,string nome,string nacionalidade)
+        {
+            autor = new Autor(codigo, nome, nacionalidade);
+        }//fim do construtor
+
+        public void imprimir()
+        {
+            Console.WriteLine(autor.imprimir());
+        }//fim do imprimir
+
+        public void Atualizar (int opcao, string dado)
+        {
+            switch(opcao)
+            {
+                case 1:
+                    this.autor.ModificarNome = dado;
+                    Console.WriteLine("Nome atualizado com sucesso!");
+                    break;
+                case 2:
+                    this.autor.ModificarNacionalidade = dado;
+                    Console.WriteLine("Nacionalidade atualizada com sucesso!");
+                    break;
+                default:
+                    Console.WriteLine("Opção não é válida!");
+                    break;
+
+            }//fim do escolha
+        }//fim do método atualizar
+    }//Fim da classe
+}//Fim do projeto
